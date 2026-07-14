@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Misty Voyages — Kerala | Domestic | International Holiday Packages</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal:    #0D4F5C;
+    --teal-lt: #155F6E;
+    --sand:    #F2E8D9;
+    --coral:   #E8614A;
+    --gold:    #C9A84C;
+    --white:   #FFFFFF;
+    --ink:     #1A1A1A;
+    --muted:   #5C6B73;
+    --radius:  12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(13, 79, 92, 0.92);
+    backdrop-filter: blur(10px);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--white); letter-spacing: 0.5px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    font-size: 0.875rem; font-weight: 500; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--coral); color: var(--white);
+    padding: 10px 22px; border-radius: 50px;
+    font-size: 0.875rem; font-weight: 600;
+    text-decoration: none; transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: #d4503a; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; height: 100vh; min-height: 600px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    background:
+      linear-gradient(to bottom, rgba(13,79,92,0.55) 0%, rgba(13,79,92,0.3) 50%, rgba(13,79,92,0.7) 100%),
+      url('https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=1600&q=80') center/cover no-repeat;
+  }
+  .hero-mist {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 220px;
+    background: linear-gradient(to top, rgba(242,232,217,0.95), transparent);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 24px; max-width: 760px;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 3px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    color: var(--white); line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 1.1rem; color: rgba(255,255,255,0.88);
+    line-height: 1.7; margin-bottom: 36px; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--coral); color: var(--white);
+    padding: 15px 32px; border-radius: 50px;
+    font-size: 1rem; font-weight: 600; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 20px rgba(232,97,74,0.4);
+  }
+  .btn-primary:hover { background: #d4503a; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 2px solid rgba(255,255,255,0.6);
+    padding: 14px 32px; border-radius: 50px;
+    font-size: 1rem; font-weight: 500; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--teal); color: var(--white);
+    display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 0;
+  }
+  .stat-item {
+    padding: 28px 48px; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    flex: 1; min-width: 160px;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold);
+    display: block;
+  }
+  .stat-label { font-size: 0.78rem; opacity: 0.75; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 48px; }
+  .section-eyebrow {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 3px;
+    color: var(--coral); text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--teal); line-height: 1.2; margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--muted); line-height: 1.75;
+    max-width: 560px;
+  }
+  .section-header { margin-bottom: 56px; }
+  .centered { text-align: center; }
+  .centered .section-sub { margin: 0 auto; }
+
+  /* ── DESTINATIONS ── */
+  #destinations { background: var(--white); }
+
+  .dest-tabs {
+    display: flex; gap: 0; max-width: 1100px; margin: 0 auto 40px;
+    border-radius: 50px; overflow: hidden;
+    border: 2px solid var(--teal); width: fit-content;
+  }
+  .dest-tab-btn {
+    padding: 11px 28px; font-family: 'Inter', sans-serif;
+    font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    border: none; background: transparent; color: var(--teal);
+    transition: background 0.2s, color 0.2s; letter-spacing: 0.3px;
+  }
+  .dest-tab-btn.active { background: var(--teal); color: var(--white); }
+  .dest-tab-btn:hover:not(.active) { background: rgba(13,79,92,0.08); }
+
+  .dest-panel { display: none; max-width: 1100px; margin: 0 auto; }
+  .dest-panel.active { display: block; }
+
+  /* Category header */
+  .dest-category { margin-bottom: 36px; }
+  .dest-cat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--teal);
+    margin-bottom: 16px; padding-bottom: 10px;
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+  }
+  .dest-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .dest-pill {
+    display: flex; align-items: center; gap: 7px;
+    padding: 8px 16px; border-radius: 50px;
+    background: var(--sand); border: 1.5px solid #E0D8CE;
+    font-size: 0.82rem; font-weight: 500; color: var(--ink);
+    cursor: pointer; transition: all 0.2s; text-decoration: none;
+  }
+  .dest-pill:hover {
+    background: var(--teal); color: var(--white);
+    border-color: var(--teal); transform: translateY(-2px);
+  }
+  .dest-pill-icon { font-size: 1rem; }
+
+  /* Featured image strip */
+  .dest-img-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 16px; margin-top: 36px;
+  }
+  .dest-img-card {
+    position: relative; border-radius: 10px; overflow: hidden;
+    aspect-ratio: 3/4; cursor: pointer;
+  }
+  .dest-img-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease; display: block;
+  }
+  .dest-img-card:hover img { transform: scale(1.07); }
+  .dest-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,79,92,0.85) 0%, transparent 55%);
+    display: flex; align-items: flex-end; padding: 16px;
+  }
+  .dest-img-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--white);
+  }
+
+  /* ── PACKAGES ── */
+  #packages { background: var(--sand); }
+  .pkg-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 28px; max-width: 1100px; margin: 0 auto;
+  }
+  .pkg-card {
+    background: var(--white); border-radius: var(--radius);
+    overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .pkg-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(13,79,92,0.12); }
+  .pkg-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+  .pkg-body { padding: 24px; }
+  .pkg-badge {
+    display: inline-block; background: rgba(201,168,76,0.15); color: var(--gold);
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .pkg-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--teal); margin-bottom: 8px;
+  }
+  .pkg-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+  .pkg-meta { display: flex; gap: 20px; margin-bottom: 20px; }
+  .pkg-meta-item { font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .pkg-meta-item span { font-size: 1rem; }
+  .pkg-cta {
+    display: block; text-align: center;
+    background: var(--teal); color: var(--white);
+    padding: 11px; border-radius: 8px;
+    font-size: 0.875rem; font-weight: 600; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .pkg-cta:hover { background: var(--teal-lt); }
+
+  /* ── WHY US ── */
+  #why { background: var(--teal); color: var(--white); }
+  #why .section-title { color: var(--white); }
+  #why .section-sub { color: rgba(255,255,255,0.75); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 36px; max-width: 1100px; margin: 0 auto;
+  }
+  .why-card { text-align: center; padding: 8px; }
+  .why-icon {
+    font-size: 2.2rem; margin-bottom: 16px;
+    display: block;
+  }
+  .why-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 10px; }
+  .why-desc { font-size: 0.85rem; color: rgba(255,255,255,0.72); line-height: 1.7; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--white); }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 28px; max-width: 1100px; margin: 0 auto;
+  }
+  .testi-card {
+    background: var(--sand); border-radius: var(--radius);
+    padding: 32px; position: relative;
+  }
+  .testi-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; color: var(--gold); line-height: 1;
+    margin-bottom: 12px; display: block;
+  }
+  .testi-text { font-size: 0.9rem; color: var(--ink); line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--teal); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1rem;
+    font-weight: 700; flex-shrink: 0;
+  }
+  .testi-name { font-weight: 600; font-size: 0.9rem; color: var(--teal); }
+  .testi-place { font-size: 0.78rem; color: var(--muted); }
+  .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 4px; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--sand); }
+  .contact-wrap {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+  }
+  .contact-info { }
+  .contact-channels { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+  .channel-btn {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px; border-radius: 10px;
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .channel-btn:hover { transform: translateX(4px); }
+  .channel-btn.whatsapp { background: #25D366; color: white; }
+  .channel-btn.instagram { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: white; }
+  .channel-btn.email { background: var(--teal); color: white; }
+  .channel-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .channel-label { font-size: 0.75rem; font-weight: 400; opacity: 0.85; display: block; }
+
+  .contact-form { background: var(--white); padding: 40px; border-radius: var(--radius); box-shadow: 0 4px 30px rgba(0,0,0,0.07); }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--teal); margin-bottom: 24px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--teal); margin-bottom: 6px; letter-spacing: 0.3px; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 12px 14px;
+    border: 1.5px solid #E0D8CE; border-radius: 8px;
+    font-family: 'Inter', sans-serif; font-size: 0.9rem; color: var(--ink);
+    background: var(--sand); outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--teal); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-submit {
+    width: 100%; padding: 14px;
+    background: var(--coral); color: var(--white);
+    border: none; border-radius: 50px;
+    font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s, transform 0.15s;
+    margin-top: 6px;
+  }
+  .form-submit:hover { background: #d4503a; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #081F25; color: rgba(255,255,255,0.6);
+    padding: 40px 48px; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--white); margin-bottom: 8px;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline { font-size: 0.82rem; margin-bottom: 24px; }
+  .footer-links { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-bottom: 24px; }
+  .footer-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.75rem; }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    background: #25D366; color: white;
+    width: 58px; height: 58px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    text-decoration: none; transition: transform 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    section { padding: 64px 24px; }
+    .dest-grid, .pkg-grid, .why-grid, .testi-grid { grid-template-columns: 1fr 1fr; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .stats-bar .stat-item { padding: 20px 24px; }
+  }
+  @media (max-width: 580px) {
+    .dest-grid, .pkg-grid, .testi-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; align-items: center; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Misty<span>Voyages</span></div>
+  <ul class="nav-links">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/919037370470?text=Hi%20Misty%20Voyages!%20I'm%20interested%20in%20a%20tour%20package." class="nav-cta" target="_blank">📲 Quick Enquiry</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Kerala · Domestic · South India · International</span>
+    <h1 class="hero-title">Where Every Journey<br/>Begins in <em>Mist</em></h1>
+    <p class="hero-sub">25+ years of crafting unforgettable travel experiences across India and beyond. Personalised itineraries. Honest pricing. Memories that last.</p>
+    <div class="hero-actions">
+      <a href="#packages" class="btn-primary">✈️ Explore Packages</a>
+      <a href="#contact" class="btn-outline">Plan My Trip</a>
+    </div>
+  </div>
+  <div class="hero-mist"></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-num">25+</span><div class="stat-label">Years Experience</div></div>
+  <div class="stat-item"><span class="stat-num">500+</span><div class="stat-label">Happy Travellers</div></div>
+  <div class="stat-item"><span class="stat-num">50+</span><div class="stat-label">Destinations</div></div>
+  <div class="stat-item"><span class="stat-num">100%</span><div class="stat-label">Personalised Plans</div></div>
+</div>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="section-header centered fade-up">
+    <div class="section-eyebrow">Where We Take You</div>
+    <h2 class="section-title">Our Destinations</h2>
+    <p class="section-sub">From the misty backwaters of Kerala to the beaches of Southeast Asia — we know these places like the back of our hand.</p>
+  </div>
+
+  <!-- TAB BUTTONS -->
+  <div style="display:flex; justify-content:center; margin-bottom:48px;">
+    <div class="dest-tabs fade-up">
+      <button class="dest-tab-btn active" onclick="showTab('kerala')">🌴 Kerala</button>
+      <button class="dest-tab-btn" onclick="showTab('domestic')">🇮🇳 Domestic</button>
+      <button class="dest-tab-btn" onclick="showTab('south')">🏔️ South India</button>
+      <button class="dest-tab-btn" onclick="showTab('international')">✈️ International</button>
+    </div>
+  </div>
+
+  <!-- KERALA TAB -->
+  <div class="dest-panel active" id="tab-kerala">
+    <div class="dest-category fade-up">
+      <div class="dest-cat-title">Kerala — God's Own Country</div>
+      <div class="dest-pills">
+        <span class="dest-pill"><span class="dest-pill-icon">🏯</span> Fort Kochi</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🚢</span> Cochin</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🍵</span> Munnar</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🐘</span> Thekkady</span>
+        <span class="dest-pill"><span class="dest-pill-icon">☁️</span> Vagamon</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🛶</span> Alleppey</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🌊</span> Varkala</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🏝️</span> Munroe Island</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🏛️</span> Trivandrum</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🏖️</span> Kovalam</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🐚</span> Cherai</span>
+        <span class="dest-pill"><span class="dest-pill-icon">💧</span> Athirappilly</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🛕</span> Guruvayur</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🌅</span> Calicut</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🌿</span> Wayanad</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🎣</span> Kannur</span>
+      </div>
+    </div>
+    <div class="dest-img-strip fade-up">
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=400&q=80" alt="Alleppey Backwaters" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Alleppey</div></div>
+      </div>
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1609766857488-27bac68cf15b?w=400&q=80" alt="Munnar" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Munnar</div></div>
+      </div>
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=400&q=80" alt="Kovalam Beach" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Kovalam</div></div>
+      </div>
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?w=400&q=80" alt="Wayanad" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Wayanad</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMESTIC TAB -->
+  <div class="dest-panel" id="tab-domestic">
+    <div class="dest-category fade-up">
+      <div class="dest-cat-title">Domestic Holiday Packages</div>
+      <div class="dest-pills">
+        <span class="dest-pill"><span class="dest-pill-icon">❄️</span> Kashmir</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🕌</span> Hyderabad</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🏛️</span> Delhi</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🕌</span> Agra</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🪯</span> Amritsar</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🚩</span> Wagah Border</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🏖️</span> Goa</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🏔️</span> Kullu</span>
+        <span class="dest-pill"><span class="dest-pill-icon">⛰️</span> Manali</span>
+      </div>
+    </div>
+    <div class="dest-img-strip fade-up">
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Kashmir" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Kashmir</div></div>
+      </div>
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=400&q=80" alt="Agra Taj Mahal" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Agra</div></div>
+      </div>
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=400&q=80" alt="Goa" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Goa</div></div>
+      </div>
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=400&q=80" alt="Manali" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Manali</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUTH INDIA TAB -->
+  <div class="dest-panel" id="tab-south">
+    <div class="dest-category fade-up">
+      <div class="dest-cat-title">South India Specials</div>
+      <div class="dest-pills">
+        <span class="dest-pill"><span class="dest-pill-icon">🌸</span> Ooty</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🌆</span> Bangalore</span>
+        <span class="dest-pill"><span class="dest-pill-icon">☕</span> Coorg</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🏯</span> Mysore</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🌫️</span> Kodaikanal</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🏙️</span> Coimbatore</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🛕</span> Madurai</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🐚</span> Rameswaram</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🌊</span> Kanyakumari</span>
+      </div>
+    </div>
+    <div class="dest-img-strip fade-up">
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=400&q=80" alt="Ooty" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Ooty</div></div>
+      </div>
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=400&q=80" alt="Mysore Palace" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Mysore</div></div>
+      </div>
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=400&q=80" alt="Madurai Meenakshi" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Madurai</div></div>
+      </div>
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=400&q=80" alt="Kanyakumari" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Kanyakumari</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERNATIONAL TAB -->
+  <div class="dest-panel" id="tab-international">
+    <div class="dest-category fade-up">
+      <div class="dest-cat-title">International Holiday Packages</div>
+      <div class="dest-pills">
+        <span class="dest-pill"><span class="dest-pill-icon">🇹🇭</span> Thailand</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🇲🇾</span> Malaysia</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🇸🇬</span> Singapore</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🇻🇳</span> Vietnam</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🇲🇻</span> Maldives</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🏝️</span> Andaman</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🇦🇪</span> Dubai</span>
+        <span class="dest-pill"><span class="dest-pill-icon">🇮🇩</span> Bali</span>
+      </div>
+    </div>
+    <div class="dest-img-strip fade-up">
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?w=400&q=80" alt="Thailand" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Thailand</div></div>
+      </div>
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&q=80" alt="Singapore" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Singapore</div></div>
+      </div>
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=80" alt="Dubai" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Dubai</div></div>
+      </div>
+      <div class="dest-img-card">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=80" alt="Bali" loading="lazy"/>
+        <div class="dest-img-overlay"><div class="dest-img-label">Bali</div></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="section-header centered fade-up">
+    <div class="section-eyebrow">Handpicked For You</div>
+    <h2 class="section-title">Popular Packages</h2>
+    <p class="section-sub">Each package is thoughtfully designed — not just a list of hotels, but a complete experience.</p>
+  </div>
+  <div class="pkg-grid">
+
+    <div class="pkg-card fade-up">
+      <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?w=600&q=80" alt="Kerala Backwaters" class="pkg-img" loading="lazy"/>
+      <div class="pkg-body">
+        <span class="pkg-badge">5D / 4N</span>
+        <div class="pkg-name">Classic Kerala</div>
+        <p class="pkg-desc">Kochi · Munnar · Thekkady · Alleppey Houseboat. The quintessential Kerala journey with handpicked stays.</p>
+        <div class="pkg-meta">
+          <div class="pkg-meta-item"><span>🏨</span> 3-Star & above</div>
+          <div class="pkg-meta-item"><span>👥</span> 2–8 persons</div>
+        </div>
+        <a href="https://wa.me/919037370470?text=Hi!%20I'm%20interested%20in%20the%20Classic%20Kerala%20package." class="pkg-cta" target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="pkg-card fade-up">
+      <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&q=80" alt="Golden Goa" class="pkg-img" loading="lazy"/>
+      <div class="pkg-body">
+        <span class="pkg-badge">4D / 3N</span>
+        <div class="pkg-name">Golden Goa</div>
+        <p class="pkg-desc">Train journey from Kochi · North & South Goa · Beaches · Old Goa Heritage. Affordable luxury by rail.</p>
+        <div class="pkg-meta">
+          <div class="pkg-meta-item"><span>🚂</span> Train included</div>
+          <div class="pkg-meta-item"><span>👥</span> 2–6 persons</div>
+        </div>
+        <a href="https://wa.me/919037370470?text=Hi!%20I'm%20interested%20in%20the%20Golden%20Goa%20package." class="pkg-cta" target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="pkg-card fade-up">
+      <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=600&q=80" alt="International Tours" class="pkg-img" loading="lazy"/>
+      <div class="pkg-body">
+        <span class="pkg-badge">Customised</span>
+        <div class="pkg-name">International Escapes</div>
+        <p class="pkg-desc">Thailand · Malaysia · Singapore · Dubai · Europe. Fully customised international packages with visa support.</p>
+        <div class="pkg-meta">
+          <div class="pkg-meta-item"><span>✈️</span> Flights included</div>
+          <div class="pkg-meta-item"><span>📄</span> Visa support</div>
+        </div>
+        <a href="https://wa.me/919037370470?text=Hi!%20I'm%20interested%20in%20an%20International%20tour%20package." class="pkg-cta" target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-header centered fade-up">
+    <div class="section-eyebrow">The Misty Difference</div>
+    <h2 class="section-title" style="color:white;">Why Travellers Choose Us</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.7); margin:0 auto;">We don't just book trips. We craft journeys that feel effortless from the first call to the last check-out.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-up">
+      <span class="why-icon">🧭</span>
+      <div class="why-title">25+ Years of Expertise</div>
+      <p class="why-desc">Deep local knowledge across Kerala, Goa, and international destinations — built over decades in the field.</p>
+    </div>
+    <div class="why-card fade-up">
+      <span class="why-icon">💬</span>
+      <div class="why-title">Personal Attention</div>
+      <p class="why-desc">Direct line to an experienced travel professional — not a call centre. Every query answered personally.</p>
+    </div>
+    <div class="why-card fade-up">
+      <span class="why-icon">💰</span>
+      <div class="why-title">Honest Pricing</div>
+      <p class="why-desc">No hidden costs. Clear breakdowns. We work with your budget to deliver the best possible experience.</p>
+    </div>
+    <div class="why-card fade-up">
+      <span class="why-icon">🛡️</span>
+      <div class="why-title">End-to-End Support</div>
+      <p class="why-desc">From itinerary planning to on-trip assistance — we're with you every step of the journey.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header centered fade-up">
+    <div class="section-eyebrow">Client Stories</div>
+    <h2 class="section-title">What Our Travellers Say</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card fade-up">
+      <span class="testi-quote">"</span>
+      <p class="testi-text">Sameer arranged our Kerala honeymoon and it was absolutely flawless. The houseboat stay in Alleppey was beyond our expectations. Highly recommend!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">R</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="testi-name">Rahul & Priya</div>
+          <div class="testi-place">Bangalore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up">
+      <span class="testi-quote">"</span>
+      <p class="testi-text">Our family trip to Goa was perfectly organized. Train tickets, hotel, sightseeing — everything was handled. We just had to enjoy. Will definitely book again.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="testi-name">Anil Mathew</div>
+          <div class="testi-place">Kochi</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up">
+      <span class="testi-quote">"</span>
+      <p class="testi-text">I've been booking through Misty Voyages for 3 years now. Thailand, Dubai, Munnar — each trip better than the last. Trustworthy and genuinely caring service.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="testi-name">Sreeja Nair</div>
+          <div class="testi-place">Thrissur</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-info fade-up">
+      <div class="section-eyebrow">Get In Touch</div>
+      <h2 class="section-title">Let's Plan Your Perfect Trip</h2>
+      <p class="section-sub">Tell us where you want to go, your budget, and travel dates — and we'll take care of everything else.</p>
+      <div class="contact-channels">
+        <a href="https://wa.me/919037370470?text=Hi%20Misty%20Voyages!%20I'd%20like%20to%20plan%20a%20trip." class="channel-btn whatsapp" target="_blank">
+          <span class="channel-icon">💬</span>
+          <div>
+            <span class="channel-label">Fastest response</span>
+            WhatsApp Us
+          </div>
+        </a>
+        <a href="https://instagram.com/mistyvoyages" class="channel-btn instagram" target="_blank">
+          <span class="channel-icon">📸</span>
+          <div>
+            <span class="channel-label">Follow for travel inspiration</span>
+            @mistyvoyages
+          </div>
+        </a>
+        <a href="mailto:mistyvoyages@gmail.com" class="channel-btn email">
+          <span class="channel-icon">✉️</span>
+          <div>
+            <span class="channel-label">For detailed enquiries</span>
+            mistyvoyages@gmail.com
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form fade-up">
+      <div class="form-title">Quick Enquiry Form</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Eg. Anil Kumar"/>
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" placeholder="+91 9XXXXXXXXX"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Destination Interested In</label>
+        <select>
+          <option value="">Select a destination</option>
+          <optgroup label="🌴 Kerala">
+            <option>Fort Kochi / Cochin</option>
+            <option>Munnar</option>
+            <option>Thekkady</option>
+            <option>Vagamon</option>
+            <option>Alleppey / Backwaters</option>
+            <option>Varkala / Kovalam</option>
+            <option>Munroe Island</option>
+            <option>Trivandrum</option>
+            <option>Cherai Beach</option>
+            <option>Athirappilly</option>
+            <option>Guruvayur</option>
+            <option>Wayanad</option>
+            <option>Calicut / Kannur</option>
+          </optgroup>
+          <optgroup label="🇮🇳 Domestic">
+            <option>Kashmir</option>
+            <option>Delhi / Agra / Amritsar</option>
+            <option>Goa</option>
+            <option>Kullu / Manali</option>
+            <option>Hyderabad</option>
+          </optgroup>
+          <optgroup label="🏔️ South India">
+            <option>Ooty / Kodaikanal / Coorg</option>
+            <option>Mysore / Bangalore</option>
+            <option>Madurai / Rameswaram / Kanyakumari</option>
+            <option>Coimbatore</option>
+          </optgroup>
+          <optgroup label="✈️ International">
+            <option>Thailand</option>
+            <option>Malaysia</option>
+            <option>Singapore</option>
+            <option>Vietnam</option>
+            <option>Maldives</option>
+            <option>Andaman</option>
+            <option>Dubai</option>
+            <option>Bali</option>
+          </optgroup>
+          <option>Custom / Not Sure Yet</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Travel Month</label>
+          <select>
+            <option>January</option><option>February</option><option>March</option>
+            <option>April</option><option>May</option><option>June</option>
+            <option>July</option><option>August</option><option>September</option>
+            <option>October</option><option>November</option><option>December</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>No. of Travellers</label>
+          <select>
+            <option>1 person</option><option>2 persons</option>
+            <option>3–5 persons</option><option>6–10 persons</option>
+            <option>10+ persons</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Any specific requirements?</label>
+        <textarea placeholder="Eg. budget preference, honeymoon, family with kids, pilgrimage..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitEnquiry()">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Misty<span>Voyages</span></div>
+  <div class="footer-tagline">Where Every Journey Begins in Mist · Kochi, Kerala</div>
+  <div class="footer-links">
+    <a href="#destinations">Destinations</a>
+    <a href="#packages">Packages</a>
+    <a href="#why">About Us</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/919037370470" target="_blank">WhatsApp</a>
+    <a href="https://instagram.com/mistyvoyages" target="_blank">Instagram</a>
+  </div>
+  <div class="footer-copy">© 2025 Misty Voyages. All rights reserved. · Kochi, Kerala, India</div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919037370470?text=Hi%20Misty%20Voyages!%20I'm%20interested%20in%20a%20tour%20package." class="wa-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+  // Destination tab switching
+  function showTab(tab) {
+    document.querySelectorAll('.dest-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.dest-tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit → WhatsApp
+  function submitEnquiry() {
+    const name = document.querySelector('input[placeholder="Eg. Anil Kumar"]').value || 'a visitor';
+    const phone = document.querySelector('input[type="tel"]').value || '';
+    const dest = document.querySelector('select').value || 'Not specified';
+    const msg = `Hi Misty Voyages! I'd like to plan a trip.\n\nName: ${name}\nPhone: ${phone}\nDestination: ${dest}\n\nPlease get in touch with me.`;
+    window.open('https://wa.me/919037370470?text=' + encodeURIComponent(msg), '_blank');
+  }
+</script>
+</body>
+</html>
